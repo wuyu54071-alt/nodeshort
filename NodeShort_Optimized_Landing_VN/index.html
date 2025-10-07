@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NodeShort — Xem phim ngắn, nhận thưởng mỗi ngày</title>
+  <style>
+    :root{ --bg:#0b0b0b; --bg2:#151515; --gold:#ffd700; --gold2:#d4af37; --muted:#cfcfcf; }
+    html,body{ margin:0; padding:0; background:linear-gradient(180deg,var(--bg),var(--bg2)); color:#f5f5f5;
+      font-family:system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC',sans-serif; }
+    a{ color:inherit; text-decoration:none }
+
+    /* Header */
+    header{ display:flex; flex-direction:column; align-items:center; padding:18px 14px 8px }
+    header img{ width:84px; height:84px; border-radius:18px; box-shadow:0 0 18px rgba(255,215,0,.25); }
+    h1{ font-size:20px; margin:10px 0 4px; color:var(--gold) }
+    .sub{ font-size:13px; color:var(--muted); text-align:center }
+    .sub b{ color:#fff }
+
+    /* HERO collage: 6 images only */
+    .hero{ position:relative; margin:14px auto 0; width:min(680px,94%); border-radius:16px; overflow:hidden; border:1px solid #2a2a2a;
+      background:#0f0f0f; box-shadow:0 10px 30px rgba(0,0,0,.35) }
+    .grid6{ display:grid; grid-template-columns:repeat(3,1fr); gap:4px; padding:6px }
+    .grid6 img{ width:100%; height:92px; object-fit:cover; border-radius:10px; border:1px solid #2b2b2b }
+    .overlay{ position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.65) 70%) }
+    .hero-caption{ position:absolute; left:0; right:0; bottom:0; padding:12px 10px 14px; text-align:center }
+    .pill{ display:inline-block; padding:6px 10px; border-radius:999px; background:rgba(212,175,55,.12); border:1px solid rgba(212,175,55,.35); color:var(--gold2); font-size:11px }
+    .headline{ margin:6px 0 0; font-size:16px }
+
+    /* Two CTAs: equal width, same gold gradient style */
+    .cta-row{ display:flex; gap:10px; justify-content:center; align-items:center; margin:14px auto 0; width:min(680px,92%) }
+    .btn{ flex:1; display:inline-flex; justify-content:center; align-items:center; gap:6px; border:none; border-radius:999px;
+      padding:12px 14px; font-weight:700; font-size:15px; cursor:pointer; transition:0.3s;
+      background:linear-gradient(90deg,#FFD700,#FFAA00); color:#000; box-shadow:0 6px 20px rgba(255,215,0,0.25); }
+    .btn:hover{ box-shadow:0 0 20px rgba(255,215,0,0.55); transform:translateY(-1px) }
+    .btn:active{ transform:scale(.98) }
+    .hint{ text-align:center; font-size:12px; color:#d7d7d7; margin-top:6px }
+
+    /* Feature cards */
+    .features{ display:grid; grid-template-columns:1fr; gap:10px; margin:18px auto 0; width:min(680px,92%) }
+    .card{ background:rgba(255,255,255,.03); border:1px solid #262626; border-radius:12px; padding:12px }
+    .card h3{ margin:2px 0 6px; color:var(--gold); font-size:15px }
+    .card p{ margin:0; color:#dbdbdb; font-size:13px; line-height:1.6 }
+    .card p b{ color:#fff }
+
+    footer{ margin:16px 0 22px; text-align:center; color:#a8a8a8; font-size:12px }
+
+    @media (min-width:480px){
+      .grid6 img{ height:120px } h1{ font-size:22px } .headline{ font-size:18px }
+    }
+    @media (min-width:900px){
+      .grid6 img{ height:140px } h1{ font-size:24px } .headline{ font-size:20px } .btn{ font-size:16px }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="400.png" alt="NodeShort Logo" />
+    <h1>🎬 NodeShort — Xem phim ngắn, nhận thưởng mỗi ngày</h1>
+    <div class="sub">Không chỉ xem phim, mà còn <b>kiếm thêm lợi nhuận thật mỗi ngày</b>!</div>
+  </header>
+
+  <!-- HERO with exactly 6 stills -->
+  <section class="hero" aria-label="Kho ảnh phim (6 tấm)">
+    <div class="grid6">
+      <img src="stills/still1.jpg" alt="still 1">
+      <img src="stills/still2.jpg" alt="still 2">
+      <img src="stills/still3.jpg" alt="still 3">
+      <img src="stills/still4.jpg" alt="still 4">
+      <img src="stills/still5.jpg" alt="still 5">
+      <img src="stills/still6.jpg" alt="still 6">
+    </div>
+    <div class="overlay"></div>
+    <div class="hero-caption">
+      <span class="pill">Phim ngắn toàn cầu · Cập nhật mỗi ngày</span>
+      <div class="headline">Tình cảm · Đô thị · Hồi hộp — Mỗi phút giải trí đều có giá trị</div>
+    </div>
+  </section>
+
+  <!-- Two CTAs (equal width, same style) -->
+  <div class="cta-row" role="group" aria-label="Hành động đăng ký/Trang chủ">
+    <button class="btn" onclick="location.href='https://www.nodeshort.com/h5/#/pages/login/register'">👉 Đăng ký ngay — nhận 5.000 xu</button>
+    <button class="btn" onclick="location.href='https://www.nodeshort.com'">🌐 Vào trang chủ NodeShort</button>
+  </div>
+  <div class="hint">Đăng ký trong 10 giây · Nhận quà ngay · Bắt đầu hành trình lợi nhuận từ phim 🎁</div>
+
+  <!-- Key benefits (optimized copy) -->
+  <section class="features">
+    <div class="card">
+      <h3>🎁 Đăng ký nhận quà</h3>
+      <p>Hoàn tất tài khoản là <b>có ngay 5.000 xu</b>. Dùng để mở khóa phim, quay thưởng hoặc đổi quà hằng ngày.</p>
+    </div>
+    <div class="card">
+      <h3>💎 Huy hiệu = Quyền lợi nhuận</h3>
+      <p>Mỗi huy hiệu bạn sở hữu đều nhận <b>chia sẻ lợi nhuận hằng ngày</b>. Có <b>20 huy hiệu</b> trở lên — xem toàn bộ phim miễn phí, quy đổi thành <b>kim cương (Diamond)</b> để rút tiền.</p>
+    </div>
+    <div class="card">
+      <h3>🔥 Trải nghiệm VIP</h3>
+      <p><b>Mua gói thành viên</b> để xem không giới hạn, nhận <b>2.500 xu/ngày</b> khi xem phim, tham gia quay thưởng, airdrop và quỹ chia sẻ lợi nhuận dành riêng cho VIP.</p>
+    </div>
+  </section>
+
+  <footer>© 2025 NodeShort · Giải trí có thưởng, lợi nhuận mỗi ngày</footer>
+</body>
+</html>
